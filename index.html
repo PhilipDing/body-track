@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体重追踪 - 减肥助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 体重追踪助手</h1>
+            <p class="subtitle">坚持记录，见证改变</p>
+        </header>
+
+        <div class="user-selector">
+            <button class="user-btn active" data-user="1">用户 1</button>
+            <button class="user-btn" data-user="2">用户 2</button>
+        </div>
+
+        <div class="progress-overview">
+            <div class="progress-card">
+                <div class="progress-circle">
+                    <svg viewBox="0 0 36 36">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle-progress" id="progressCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="progress-text">
+                        <span id="progressPercent">0%</span>
+                    </div>
+                </div>
+                <h3>目标进度</h3>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="currentWeight">--</div>
+                    <div class="stat-label">当前体重 (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="targetWeight">--</div>
+                    <div class="stat-label">目标体重 (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="weightChange">--</div>
+                    <div class="stat-label">距离目标</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="streakDays">0</div>
+                    <div class="stat-label">连续记录天数</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <h2>📝 记录今日体重</h2>
+            <div class="input-group">
+                <input type="number" id="weightInput" placeholder="输入体重" step="0.1" min="20" max="300">
+                <button id="recordBtn" class="btn-primary">记录</button>
+            </div>
+            <div class="input-group">
+                <input type="number" id="targetInput" placeholder="设置目标体重" step="0.1" min="20" max="300">
+                <button id="setTargetBtn" class="btn-secondary">设定目标</button>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>📊 体重趋势</h2>
+            <canvas id="weightChart"></canvas>
+        </div>
+
+        <div class="history-section">
+            <h2>📅 历史记录 <span id="recordCount" class="record-count">(0条)</span></h2>
+            <div class="history-list" id="historyList">
+                <p class="empty-message">暂无记录，开始记录你的体重吧！</p>
+            </div>
+        </div>
+
+        <div class="motivation-section">
+            <h2>🌟 每日激励</h2>
+            <p id="motivationText">每一小步都是向目标迈进的一大步！</p>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
